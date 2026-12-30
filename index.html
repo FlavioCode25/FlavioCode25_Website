@@ -21,10 +21,1386 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+            },
+            colors: {
+              'ide-canvas': '#0F172A',
+              'ide-surface': '#1E293B',
+              'ide-surface-deep': '#131C31',
+              'ide-border': '#2C3B52',
+              'ide-text': '#F8FAFC',
+              'ide-muted': '#94A3B8',
+              'kotlin-purple': '#7F52FF',
+              'kotlin-pink': '#C711E1',
+              'kotlin-orange': '#F88909',
+              'android-green': '#3DDC84',
+              'python-blue': '#3776AB',
+              'python-yellow': '#FFD43B',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        background-color: #0f172a;
+        color: #f8fafc;
+        font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        scroll-padding-top: 5.5rem;
+      }
+
+      body {
+        overflow-x: hidden;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      .kotlin-gradient {
+        background-image: linear-gradient(135deg, #7f52ff 0%, #c711e1 52%, #f88909 100%);
+      }
+
+      .kotlin-gradient-text {
+        background-image: linear-gradient(120deg, #a78bfa 0%, #e879f9 48%, #f88909 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .kotlin-btn-gradient {
+        background-image: linear-gradient(110deg, #7f52ff 0%, #b13ef2 50%, #f88909 100%);
+        background-size: 160% 160%;
+        background-position: 0% 50%;
+        transition:
+          background-position 220ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .kotlin-btn-gradient:hover {
+        background-position: 100% 50%;
+        transform: translateY(-1px);
+        box-shadow: 0 12px 28px -8px rgba(127, 82, 255, 0.45);
+      }
+
+      .ide-grid-backdrop {
+        background-image:
+          linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+        background-size: 44px 44px;
+      }
+
+      .text-balance {
+        text-wrap: balance;
+      }
+    </style>
   </head>
   <body class="bg-[#0F172A] text-[#F8FAFC] antialiased selection:bg-[#7F52FF]/35 selection:text-[#F8FAFC]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div class="min-h-screen bg-[#0F172A] text-[#F8FAFC]">
+      <!-- Sticky Navigation Bar -->
+      <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#0F172A]/90 backdrop-blur-md">
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6 lg:px-8">
+          <a
+            href="#top"
+            class="shrink-0 whitespace-nowrap rounded-sm font-mono text-base font-semibold tracking-tight text-[#F8FAFC] transition-colors hover:text-[#3DDC84] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3DDC84]"
+          >
+            <span class="text-[#7F52FF]" aria-hidden="true">&gt;_</span>
+            FlavioCode25
+          </a>
+
+          <nav aria-label="Primary Navigation" class="hidden items-center gap-7 md:flex">
+            <a
+              href="#about"
+              class="group relative shrink-0 whitespace-nowrap rounded-sm text-sm font-medium text-[#94A3B8] transition-colors hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3DDC84]"
+            >
+              About
+              <span
+                aria-hidden="true"
+                class="absolute -bottom-1.5 left-0 h-px w-0 bg-[#3DDC84] transition-all duration-200 group-hover:w-full"
+              ></span>
+            </a>
+            <a
+              href="#skills"
+              class="group relative shrink-0 whitespace-nowrap rounded-sm text-sm font-medium text-[#94A3B8] transition-colors hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3DDC84]"
+            >
+              Skills
+              <span
+                aria-hidden="true"
+                class="absolute -bottom-1.5 left-0 h-px w-0 bg-[#3DDC84] transition-all duration-200 group-hover:w-full"
+              ></span>
+            </a>
+            <a
+              href="#code-profile"
+              class="group relative shrink-0 whitespace-nowrap rounded-sm text-sm font-medium text-[#94A3B8] transition-colors hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3DDC84]"
+            >
+              Code Profile
+              <span
+                aria-hidden="true"
+                class="absolute -bottom-1.5 left-0 h-px w-0 bg-[#3DDC84] transition-all duration-200 group-hover:w-full"
+              ></span>
+            </a>
+            <a
+              href="#content"
+              class="group relative shrink-0 whitespace-nowrap rounded-sm text-sm font-medium text-[#94A3B8] transition-colors hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3DDC84]"
+            >
+              Content
+              <span
+                aria-hidden="true"
+                class="absolute -bottom-1.5 left-0 h-px w-0 bg-[#3DDC84] transition-all duration-200 group-hover:w-full"
+              ></span>
+            </a>
+            <a
+              href="#connect"
+              class="group relative shrink-0 whitespace-nowrap rounded-sm text-sm font-medium text-[#94A3B8] transition-colors hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3DDC84]"
+            >
+              Connect
+              <span
+                aria-hidden="true"
+                class="absolute -bottom-1.5 left-0 h-px w-0 bg-[#3DDC84] transition-all duration-200 group-hover:w-full"
+              ></span>
+            </a>
+          </nav>
+
+          <div class="flex shrink-0 items-center gap-3">
+            <a
+              href="https://github.com/FlavioCode25"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="kotlin-btn-gradient hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F88909] md:inline-flex"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.97 10.97 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <button
+              id="mobile-menu-btn"
+              type="button"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700/80 bg-[#1E293B] text-[#F8FAFC] transition-colors hover:border-[#3DDC84]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84] md:hidden"
+            >
+              <svg id="icon-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-5 w-5">
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg id="icon-menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="hidden h-5 w-5">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden border-t border-slate-800/80 bg-[#0F172A] px-6 py-4 md:hidden">
+          <nav aria-label="Mobile Navigation" class="flex flex-col gap-1">
+            <a href="#about" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-[#94A3B8] transition-colors hover:bg-[#1E293B] hover:text-[#F8FAFC]">About</a>
+            <a href="#skills" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-[#94A3B8] transition-colors hover:bg-[#1E293B] hover:text-[#F8FAFC]">Skills</a>
+            <a href="#code-profile" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-[#94A3B8] transition-colors hover:bg-[#1E293B] hover:text-[#F8FAFC]">Code Profile</a>
+            <a href="#content" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-[#94A3B8] transition-colors hover:bg-[#1E293B] hover:text-[#F8FAFC]">Content</a>
+            <a href="#connect" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-[#94A3B8] transition-colors hover:bg-[#1E293B] hover:text-[#F8FAFC]">Connect</a>
+            <a
+              href="https://github.com/FlavioCode25"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mobile-nav-link kotlin-btn-gradient mt-2 inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.97 10.97 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              </svg>
+              <span>GitHub (@FlavioCode25)</span>
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <!-- Hero Section -->
+        <section id="top" class="ide-grid-backdrop relative overflow-hidden border-b border-slate-800/80">
+          <div aria-hidden="true" class="pointer-events-none absolute -top-28 left-1/4 h-72 w-72 rounded-full bg-[#7F52FF]/15 blur-3xl"></div>
+          <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-[#3776AB]/15 blur-3xl"></div>
+
+          <div class="relative mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-24">
+            <div class="grid items-stretch gap-12 lg:grid-cols-12 lg:gap-10">
+              <div class="flex flex-col justify-center lg:col-span-7">
+                <div class="mb-6 inline-flex w-fit items-center gap-2.5 rounded-full border border-[#3DDC84]/35 bg-[#1E293B]/90 px-4 py-1.5 text-sm font-medium text-[#F8FAFC]">
+                  <span aria-hidden="true" class="h-2.5 w-2.5 rounded-full bg-[#3DDC84]"></span>
+                  <span>Hi there, I'm Flavio! 👋</span>
+                </div>
+
+                <h1 class="text-balance text-[clamp(2.25rem,4.4vw,3.75rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[#F8FAFC]">
+                  Aspiring Data Scientist &amp;
+                  <span class="kotlin-gradient-text">Kotlin Software Developer</span>
+                </h1>
+
+                <p class="mt-6 max-w-2xl text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+                  Building data-driven solutions with Python, SQL, and Machine Learning, while crafting cross-platform applications with Kotlin &amp; Android.
+                </p>
+
+                <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
+                  <a
+                    href="https://github.com/FlavioCode25"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="kotlin-btn-gradient inline-flex shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-xl px-6 py-3.5 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F88909]"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4">
+                      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.97 10.97 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                    </svg>
+                    <span>Explore GitHub (@FlavioCode25)</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4">
+                      <path d="M7 7h10v10" />
+                      <path d="M7 17 17 7" />
+                    </svg>
+                  </a>
+
+                  <a
+                    href="https://www.youtube.com/@FlavioCode"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-xl border border-slate-700 bg-[#1E293B]/70 px-6 py-3.5 text-sm font-semibold text-[#F8FAFC] transition-colors hover:border-[#3DDC84] hover:text-[#3DDC84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4 text-[#FF4E45]">
+                      <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z" />
+                    </svg>
+                    <span>Watch Flavio Code on YouTube</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5">
+                <div class="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-700/75 bg-[#131C31]">
+                  <div class="flex items-center justify-between border-b border-slate-800 bg-[#1E293B]/80 px-4 py-3">
+                    <div class="flex items-center gap-2" aria-hidden="true">
+                      <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
+                    </div>
+                    <span class="font-mono text-xs text-[#94A3B8]">workspace.overview</span>
+                    <span class="font-mono text-xs text-[#3DDC84]">KMP · PY</span>
+                  </div>
+
+                  <div class="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <div class="mb-3 flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
+                          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="h-4 w-4">
+                            <path d="M11.9 2C7.8 2 8 3.8 8 3.8v1.9h4.1v.6H6.3S3.5 6 3.5 10.1c0 4.1 2.4 3.9 2.4 3.9h1.4v-1.9s-.1-2.4 2.4-2.4h4.1s2.3 0 2.3-2.2V4.1S16.5 2 11.9 2Zm-2.3 1.4a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z" fill="#3776AB" />
+                            <path d="M12.1 22c4.1 0 3.9-1.8 3.9-1.8v-1.9h-4.1v-.6h5.8s2.8.3 2.8-3.8c0-4.1-2.4-3.9-2.4-3.9h-1.4v1.9s.1 2.4-2.4 2.4H10.2s-2.3 0-2.3 2.2v3.4S7.5 22 12.1 22Zm2.3-1.4a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z" fill="#FFD43B" />
+                          </svg>
+                          <span>Data Science Pipeline</span>
+                        </div>
+                        <span class="font-mono text-xs text-[#FFD43B]">Python · SQL</span>
+                      </div>
+
+                      <div class="rounded-xl border border-slate-800 bg-[#0F172A] p-4">
+                        <svg viewBox="0 0 360 124" class="h-28 w-full" role="img" aria-label="Abstract data modeling trend visualization in Python blue and yellow">
+                          <defs>
+                            <linearGradient id="pyArea" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stop-color="#3776AB" stop-opacity="0.45" />
+                              <stop offset="100%" stop-color="#3776AB" stop-opacity="0" />
+                            </linearGradient>
+                          </defs>
+                          <g stroke="#1E293B" stroke-width="1">
+                            <line x1="0" y1="24" x2="360" y2="24" />
+                            <line x1="0" y1="58" x2="360" y2="58" />
+                            <line x1="0" y1="92" x2="360" y2="92" />
+                          </g>
+                          <path d="M 10 98 C 60 92, 85 66, 130 70 C 175 74, 200 38, 250 42 C 295 45, 320 18, 350 16 L 350 116 L 10 116 Z" fill="url(#pyArea)" />
+                          <path d="M 10 98 C 60 92, 85 66, 130 70 C 175 74, 200 38, 250 42 C 295 45, 320 18, 350 16" fill="none" stroke="#3776AB" stroke-width="2.5" stroke-linecap="round" />
+                          <path d="M 10 104 C 65 94, 115 86, 175 64 C 235 42, 290 36, 350 28" fill="none" stroke="#FFD43B" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+                          <circle cx="130" cy="70" r="4" fill="#0F172A" stroke="#3776AB" stroke-width="2" />
+                          <circle cx="250" cy="42" r="4" fill="#0F172A" stroke="#3776AB" stroke-width="2" />
+                          <circle cx="350" cy="16" r="4.5" fill="#FFD43B" />
+                        </svg>
+                        <div class="mt-2 flex items-center justify-between font-mono text-xs text-[#94A3B8]">
+                          <span>Extract · Analyze</span>
+                          <span class="text-[#FFD43B]">Model · Insight</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="my-5 h-px w-full bg-slate-800"></div>
+
+                    <div>
+                      <div class="mb-3 flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
+                          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="h-4 w-4">
+                            <defs>
+                              <linearGradient id="kotlinLogoHero" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#7F52FF" />
+                                <stop offset="52%" stop-color="#C711E1" />
+                                <stop offset="100%" stop-color="#F88909" />
+                              </linearGradient>
+                            </defs>
+                            <path d="M22 22H2V2h20L12 12l10 10Z" fill="url(#kotlinLogoHero)" />
+                          </svg>
+                          <span>Kotlin Multiplatform Targets</span>
+                        </div>
+                        <svg viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true" class="h-4 w-4">
+                          <path d="M17.523 15.341a.78.78 0 1 1 0-1.56.78.78 0 0 1 0 1.56Zm-11.046 0a.78.78 0 1 1 0-1.56.78.78 0 0 1 0 1.56Zm11.345-4.78 1.556-2.695a.34.34 0 0 0-.124-.465.34.34 0 0 0-.465.125l-1.576 2.73a9.645 9.645 0 0 0-4.213-.955c-1.51 0-2.941.34-4.213.955L7.211 7.526a.34.34 0 0 0-.465-.125.34.34 0 0 0-.124.465l1.556 2.695C5.48 12.01 3.636 14.702 3.3 17.88h17.4c-.336-3.178-2.18-5.87-3.878-7.319Z" />
+                        </svg>
+                      </div>
+
+                      <div class="grid grid-cols-2 gap-2.5 font-mono text-xs">
+                        <div class="rounded-lg border border-slate-800 bg-[#0F172A] px-3 py-2.5">
+                          <div class="font-semibold text-[#3DDC84]">Android</div>
+                          <div class="mt-0.5 text-[#94A3B8]">Mobile Apps</div>
+                        </div>
+                        <div class="rounded-lg border border-slate-800 bg-[#0F172A] px-3 py-2.5">
+                          <div class="font-semibold text-[#A78BFA]">Desktop</div>
+                          <div class="mt-0.5 text-[#94A3B8]">JVM / Compose</div>
+                        </div>
+                        <div class="rounded-lg border border-slate-800 bg-[#0F172A] px-3 py-2.5">
+                          <div class="font-semibold text-[#F88909]">Web</div>
+                          <div class="mt-0.5 text-[#94A3B8]">JS / Wasm</div>
+                        </div>
+                        <div class="rounded-lg border border-slate-800 bg-[#0F172A] px-3 py-2.5">
+                          <div class="font-semibold text-[#38BDF8]">Backend</div>
+                          <div class="mt-0.5 text-[#94A3B8]">APIs &amp; Logic</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- About Me & Dual-Track Focus -->
+        <section id="about" class="border-b border-slate-800/80 bg-[#0F172A] py-20 lg:py-24">
+          <div class="mx-auto max-w-6xl px-6 lg:px-8">
+            <div class="mb-12 max-w-2xl">
+              <p class="text-sm font-semibold text-[#3DDC84]">About Me</p>
+              <h2 class="mt-2 text-balance text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+                Bridging data science with versatile Kotlin software
+              </h2>
+            </div>
+
+            <div class="grid items-stretch gap-8 lg:grid-cols-12">
+              <div class="flex flex-col justify-center rounded-2xl border border-slate-800 bg-[#1E293B]/65 p-7 sm:p-9 lg:col-span-6">
+                <p class="text-base leading-[1.78] text-[#CBD5E1] sm:text-[1.0625rem]">
+                  Hello! I am Flavio, and I am currently on my journey to become a Data Analyst and Software Developer. I love Data Science and creating data-driven solutions using databases, statistics, and data analysis, alongside tools like Machine Learning and Artificial Intelligence. On the software development side, I am aiming to specialize in Kotlin—exploring not just Android development, but every possible application of this versatile language, including mobile, web, desktop, backend, and more. I also enjoy sharing my learning process on YouTube through my channel, Flavio Code. In this GitHub profile, you will find repositories of my coding projects and learning materials.
+                </p>
+
+                <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-700/70 pt-6 text-sm text-[#94A3B8]">
+                  <span class="font-medium text-[#F8FAFC]">Learning focus</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>Python &amp; SQL</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>Machine Learning &amp; AI</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>Kotlin Multiplatform</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-6 lg:col-span-6">
+                <article class="flex flex-1 flex-col justify-between rounded-2xl border border-[#3776AB]/35 bg-[#1E293B] p-7 transition-colors duration-200 hover:border-[#FFD43B]/55">
+                  <div>
+                    <div class="flex items-center justify-between gap-4">
+                      <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#3776AB]/15 text-[#FFD43B]">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-5 w-5">
+                          <ellipse cx="12" cy="5" rx="9" ry="3" />
+                          <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+                          <path d="M3 12A9 3 0 0 0 21 12" />
+                        </svg>
+                      </div>
+                      <div class="flex items-center gap-2 text-xs font-medium text-[#94A3B8]">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="h-4 w-4">
+                          <path d="M11.9 2C7.8 2 8 3.8 8 3.8v1.9h4.1v.6H6.3S3.5 6 3.5 10.1c0 4.1 2.4 3.9 2.4 3.9h1.4v-1.9s-.1-2.4 2.4-2.4h4.1s2.3 0 2.3-2.2V4.1S16.5 2 11.9 2Zm-2.3 1.4a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z" fill="#3776AB" />
+                          <path d="M12.1 22c4.1 0 3.9-1.8 3.9-1.8v-1.9h-4.1v-.6h5.8s2.8.3 2.8-3.8c0-4.1-2.4-3.9-2.4-3.9h-1.4v1.9s.1 2.4-2.4 2.4H10.2s-2.3 0-2.3 2.2v3.4S7.5 22 12.1 22Zm2.3-1.4a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z" fill="#FFD43B" />
+                        </svg>
+                        <span class="font-mono text-[#FFD43B]">Track 01</span>
+                      </div>
+                    </div>
+
+                    <h3 class="mt-5 text-xl font-bold text-[#F8FAFC]">Data Science &amp; Analytics</h3>
+                    <p class="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
+                      Transforming raw information into actionable insight through strong statistical foundations, relational databases, and intelligent modeling workflows.
+                    </p>
+                  </div>
+
+                  <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs text-[#93C5FD]">
+                    <span>Data Analysis</span>
+                    <span aria-hidden="true" class="text-slate-600">·</span>
+                    <span>Data Science</span>
+                    <span aria-hidden="true" class="text-slate-600">·</span>
+                    <span>Data Engineering</span>
+                    <span aria-hidden="true" class="text-slate-600">·</span>
+                    <span class="text-[#FFD43B]">Statistics</span>
+                    <span aria-hidden="true" class="text-slate-600">·</span>
+                    <span>Databases</span>
+                    <span aria-hidden="true" class="text-slate-600">·</span>
+                    <span class="text-[#FFD43B]">ML &amp; AI</span>
+                  </div>
+                </article>
+
+                <article class="flex flex-1 flex-col justify-between rounded-2xl border border-[#7F52FF]/35 bg-[#1E293B] p-7 transition-colors duration-200 hover:border-[#3DDC84]/60">
+                  <div>
+                    <div class="flex items-center justify-between gap-4">
+                      <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F52FF]/15 text-[#3DDC84]">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-5 w-5">
+                          <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                          <path d="M12 18h.01" />
+                        </svg>
+                      </div>
+                      <div class="flex items-center gap-2 text-xs font-medium text-[#94A3B8]">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="h-3.5 w-3.5">
+                          <defs>
+                            <linearGradient id="kotlinLogoTrack" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+                              <stop offset="0%" stop-color="#7F52FF" />
+                              <stop offset="52%" stop-color="#C711E1" />
+                              <stop offset="100%" stop-color="#F88909" />
+                            </linearGradient>
+                          </defs>
+                          <path d="M22 22H2V2h20L12 12l10 10Z" fill="url(#kotlinLogoTrack)" />
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true" class="h-4 w-4">
+                          <path d="M17.523 15.341a.78.78 0 1 1 0-1.56.78.78 0 0 1 0 1.56Zm-11.046 0a.78.78 0 1 1 0-1.56.78.78 0 0 1 0 1.56Zm11.345-4.78 1.556-2.695a.34.34 0 0 0-.124-.465.34.34 0 0 0-.465.125l-1.576 2.73a9.645 9.645 0 0 0-4.213-.955c-1.51 0-2.941.34-4.213.955L7.211 7.526a.34.34 0 0 0-.465-.125.34.34 0 0 0-.124.465l1.556 2.695C5.48 12.01 3.636 14.702 3.3 17.88h17.4c-.336-3.178-2.18-5.87-3.878-7.319Z" />
+                        </svg>
+                        <span class="font-mono text-[#3DDC84]">Track 02</span>
+                      </div>
+                    </div>
+
+                    <h3 class="mt-5 text-xl font-bold text-[#F8FAFC]">Software &amp; Mobile Dev</h3>
+                    <p class="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
+                      Specializing in Kotlin to craft modern Android experiences and explore every target of Kotlin Multiplatform across the full software stack.
+                    </p>
+                  </div>
+
+                  <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs text-[#C4B5FD]">
+                    <span class="text-[#3DDC84]">Android Development</span>
+                    <span aria-hidden="true" class="text-slate-600">·</span>
+                    <span>Kotlin Multiplatform</span>
+                    <span aria-hidden="true" class="text-slate-600">·</span>
+                    <span class="text-[#FDBA74]">Mobile, Web, Desktop &amp; Backend</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tech Stack & Skills Matrix -->
+        <section id="skills" class="border-b border-slate-800/80 bg-[#0B1222] py-20 lg:py-24">
+          <div class="mx-auto max-w-6xl px-6 lg:px-8">
+            <div class="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div class="max-w-2xl">
+                <p class="text-sm font-semibold text-[#FFD43B]">Tech Stack &amp; Skills</p>
+                <h2 class="mt-2 text-balance text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+                  Languages, data foundations, and platforms
+                </h2>
+              </div>
+
+              <div role="tablist" aria-label="Filter skills by category" class="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-800 bg-[#131C31] p-1">
+                <button role="tab" type="button" data-filter="all" aria-selected="true" class="skill-tab shrink-0 whitespace-nowrap rounded-lg bg-[#1E293B] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]">All Tracks</button>
+                <button role="tab" type="button" data-filter="languages" aria-selected="false" class="skill-tab shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold text-[#94A3B8] transition-colors hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]">Core Languages</button>
+                <button role="tab" type="button" data-filter="data" aria-selected="false" class="skill-tab shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold text-[#94A3B8] transition-colors hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]">Data &amp; AI</button>
+                <button role="tab" type="button" data-filter="mobile" aria-selected="false" class="skill-tab shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold text-[#94A3B8] transition-colors hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]">Mobile &amp; Multiplatform</button>
+              </div>
+            </div>
+
+            <div id="skills-grid" class="grid gap-6 lg:grid-cols-3">
+              <!-- Populated by script -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive "About Me in Kotlin" Code Showcase -->
+        <section id="code-profile" class="border-b border-slate-800/80 bg-[#0F172A] py-20 lg:py-24">
+          <div class="mx-auto max-w-6xl px-6 lg:px-8">
+            <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div class="max-w-2xl">
+                <p class="text-sm font-semibold text-[#A78BFA]">Code Profile</p>
+                <h2 class="mt-2 text-balance text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+                  About me in Kotlin
+                </h2>
+                <p class="mt-3 text-base text-[#94A3B8]">
+                  An interactive <span class="font-mono text-[#F8FAFC]">Developer.kt</span> snapshot. Copy the snippet, click any URL to launch, or press Run to execute <span class="font-mono text-[#FFD43B]">main()</span>.
+                </p>
+              </div>
+            </div>
+
+            <div class="overflow-hidden rounded-2xl border border-slate-700/80 bg-[#131C31]">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-[#1E293B] px-4 py-2.5 sm:px-5">
+                <div class="flex items-center gap-4">
+                  <div class="flex items-center gap-2" aria-hidden="true">
+                    <span class="h-3 w-3 rounded-full bg-[#EF4444]/85"></span>
+                    <span class="h-3 w-3 rounded-full bg-[#F59E0B]/85"></span>
+                    <span class="h-3 w-3 rounded-full bg-[#22C55E]/85"></span>
+                  </div>
+
+                  <div class="flex items-center gap-2 rounded-t-md border-b-2 border-[#7F52FF] bg-[#131C31] px-3.5 py-1.5 font-mono text-xs font-medium text-[#F8FAFC]">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="h-3.5 w-3.5">
+                      <defs>
+                        <linearGradient id="kotlinLogoTab" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#7F52FF" />
+                          <stop offset="52%" stop-color="#C711E1" />
+                          <stop offset="100%" stop-color="#F88909" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M22 22H2V2h20L12 12l10 10Z" fill="url(#kotlinLogoTab)" />
+                    </svg>
+                    <span>Developer.kt</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    id="copy-kotlin-btn"
+                    type="button"
+                    class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-600/80 bg-[#0F172A] px-3 py-1.5 text-xs font-medium text-[#F8FAFC] transition-colors hover:border-slate-500 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A78BFA]"
+                  >
+                    <svg id="copy-kotlin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-3.5 w-3.5">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                    </svg>
+                    <svg id="copy-kotlin-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="hidden h-3.5 w-3.5 text-[#3DDC84]">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                    <span id="copy-kotlin-label">Copy Code</span>
+                  </button>
+
+                  <button
+                    id="run-kotlin-btn"
+                    type="button"
+                    class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#3DDC84] px-3.5 py-1.5 text-xs font-semibold text-[#0F172A] transition-all hover:bg-[#52E896] disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-3.5 w-3.5">
+                      <polygon points="6 3 20 12 6 21 6 3" />
+                    </svg>
+                    <span id="run-kotlin-label">Run main()</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto">
+                <div class="flex min-w-[680px] p-5 font-mono text-[13px] leading-[1.72] sm:p-6 sm:text-sm">
+                  <div id="code-gutter" aria-hidden="true" class="select-none pr-5 text-right tabular-nums text-slate-600"></div>
+
+                  <pre class="flex-1 text-[#E2E8F0]"><code><div><span class="text-[#C084FC]">data class</span> <span class="text-[#38BDF8]">Developer</span>(</div><div>    <span class="text-[#C084FC]">val</span> <span class="text-[#F8FAFC]">name</span>: <span class="text-[#FFD43B]">String</span>,</div><div>    <span class="text-[#C084FC]">val</span> <span class="text-[#F8FAFC]">programmingLanguages</span>: <span class="text-[#FFD43B]">List</span>&lt;<span class="text-[#FFD43B]">String</span>&gt;,</div><div>    <span class="text-[#C084FC]">val</span> <span class="text-[#F8FAFC]">areasOfExpertise</span>: <span class="text-[#FFD43B]">List</span>&lt;<span class="text-[#FFD43B]">String</span>&gt;,</div><div>    <span class="text-[#C084FC]">val</span> <span class="text-[#F8FAFC]">linkedIn</span>: <span class="text-[#FFD43B]">String</span>,</div><div>    <span class="text-[#C084FC]">val</span> <span class="text-[#F8FAFC]">youtube</span>: <span class="text-[#FFD43B]">String</span>,</div><div>    <span class="text-[#C084FC]">val</span> <span class="text-[#F8FAFC]">github</span>: <span class="text-[#FFD43B]">String</span></div><div>)</div><div class="h-[1.72em]" aria-hidden="true"></div><div><span class="text-[#C084FC]">fun</span> <span class="text-[#F88909]">main</span>() {</div><div>    <span class="text-[#C084FC]">val</span> <span class="text-[#F8FAFC]">flavioCode25</span> = <span class="text-[#38BDF8]">Developer</span>(</div><div>        <span class="text-[#94A3B8]">name</span> = <span class="text-[#3DDC84]">"Flavio"</span>,</div><div>        <span class="text-[#94A3B8]">programmingLanguages</span> = <span class="text-[#38BDF8]">listOf</span>(<span class="text-[#3DDC84]">"Python"</span>, <span class="text-[#3DDC84]">"Kotlin"</span>, <span class="text-[#3DDC84]">"SQL"</span>),</div><div>        <span class="text-[#94A3B8]">areasOfExpertise</span> = <span class="text-[#38BDF8]">listOf</span>(</div><div>            <span class="text-[#3DDC84]">"Data Analysis"</span>,</div><div>            <span class="text-[#3DDC84]">"Data Science"</span>,</div><div>            <span class="text-[#3DDC84]">"Data Engineering"</span>,</div><div>            <span class="text-[#3DDC84]">"Android Development"</span>,</div><div>            <span class="text-[#3DDC84]">"Kotlin Multiplatform"</span></div><div>        ),</div><div>        <span class="text-[#94A3B8]">linkedIn</span> = <span class="inline-flex items-center gap-1.5 align-baseline"><a href="https://www.linkedin.com/in/flaviogarces" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile" class="rounded-xs text-[#3DDC84] underline decoration-[#3DDC84]/40 underline-offset-4 transition-colors hover:text-[#6EE7B7] hover:decoration-[#6EE7B7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]">"https://www.linkedin.com/in/flaviogarces"</a><a href="https://www.linkedin.com/in/flaviogarces" target="_blank" rel="noopener noreferrer" aria-label="Launch LinkedIn profile in new tab" class="inline-flex items-center text-[#94A3B8] transition-colors hover:text-[#3DDC84]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-3.5 w-3.5"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></span>,</div><div>        <span class="text-[#94A3B8]">youtube</span> = <span class="inline-flex items-center gap-1.5 align-baseline"><a href="https://www.youtube.com/@FlavioCode" target="_blank" rel="noopener noreferrer" aria-label="Open Flavio Code on YouTube" class="rounded-xs text-[#3DDC84] underline decoration-[#3DDC84]/40 underline-offset-4 transition-colors hover:text-[#6EE7B7] hover:decoration-[#6EE7B7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]">"https://www.youtube.com/@FlavioCode"</a><a href="https://www.youtube.com/@FlavioCode" target="_blank" rel="noopener noreferrer" aria-label="Launch Flavio Code on YouTube in new tab" class="inline-flex items-center text-[#94A3B8] transition-colors hover:text-[#3DDC84]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-3.5 w-3.5"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></span>,</div><div>        <span class="text-[#94A3B8]">github</span> = <span class="inline-flex items-center gap-1.5 align-baseline"><a href="https://github.com/FlavioCode25" target="_blank" rel="noopener noreferrer" aria-label="Open FlavioCode25 on GitHub" class="rounded-xs text-[#3DDC84] underline decoration-[#3DDC84]/40 underline-offset-4 transition-colors hover:text-[#6EE7B7] hover:decoration-[#6EE7B7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]">"https://github.com/FlavioCode25"</a><a href="https://github.com/FlavioCode25" target="_blank" rel="noopener noreferrer" aria-label="Launch FlavioCode25 on GitHub in new tab" class="inline-flex items-center text-[#94A3B8] transition-colors hover:text-[#3DDC84]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-3.5 w-3.5"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></span></div><div>    )</div><div class="h-[1.72em]" aria-hidden="true"></div><div>    <span class="text-[#38BDF8]">println</span>(<span class="text-[#3DDC84]">"Welcome to <span class="text-[#F88909]">${flavioCode25.name}</span>'s GitHub Profile!"</span>)</div><div>}</div></code></pre>
+                </div>
+              </div>
+
+              <div aria-live="polite" class="border-t border-slate-800 bg-[#0F172A] px-5 py-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2 font-mono text-xs font-medium text-[#94A3B8]">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-3.5 w-3.5 text-[#3DDC84]">
+                      <polyline points="4 17 10 11 4 5" />
+                      <line x1="12" x2="20" y1="19" y2="19" />
+                    </svg>
+                    <span>Console Output</span>
+                  </div>
+
+                  <button
+                    id="clear-console-btn"
+                    type="button"
+                    class="hidden items-center gap-1.5 font-mono text-xs text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-3 w-3">
+                      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                      <path d="M3 3v5h5" />
+                    </svg>
+                    <span>Clear</span>
+                  </button>
+                </div>
+
+                <p id="console-idle" class="mt-2.5 font-mono text-xs text-slate-500">
+                  Click "Run main()" above to execute Developer.kt and print the profile greeting.
+                </p>
+
+                <p id="console-running" class="mt-2.5 hidden font-mono text-sm text-[#FFD43B]">
+                  Executing main()...
+                </p>
+
+                <div
+                  id="console-done"
+                  class="mt-3 hidden flex-col gap-3 rounded-xl border border-[#3DDC84]/30 bg-[#131C31] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div class="font-mono text-sm font-medium text-[#3DDC84]">
+                    &gt; Welcome to Flavio's GitHub Profile!
+                  </div>
+                  <div class="flex items-center gap-4 text-xs font-medium">
+                    <a href="https://github.com/FlavioCode25" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#A78BFA] hover:underline">
+                      <span>GitHub</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-3 w-3">
+                        <path d="M15 3h6v6" />
+                        <path d="M10 14 21 3" />
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/flaviogarces/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#93C5FD] hover:underline">
+                      <span>LinkedIn</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-3 w-3">
+                        <path d="M15 3h6v6" />
+                        <path d="M10 14 21 3" />
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      </svg>
+                    </a>
+                    <a href="https://www.youtube.com/@FlavioCode" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#FCA5A5] hover:underline">
+                      <span>YouTube</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-3 w-3">
+                        <path d="M15 3h6v6" />
+                        <path d="M10 14 21 3" />
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Learning in Public & Featured Work -->
+        <section id="content" class="border-b border-slate-800/80 bg-[#0B1222] py-20 lg:py-24">
+          <div class="mx-auto max-w-6xl px-6 lg:px-8">
+            <div class="mb-12 max-w-2xl">
+              <p class="text-sm font-semibold text-[#F88909]">Learning in Public</p>
+              <h2 class="mt-2 text-balance text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+                Content &amp; featured work
+              </h2>
+            </div>
+
+            <div class="overflow-hidden rounded-2xl border border-slate-700/80 bg-[#1E293B]">
+              <div class="grid items-stretch gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:gap-10">
+                <div class="flex flex-col justify-center lg:col-span-7">
+                  <div class="inline-flex items-center gap-2 text-sm font-semibold text-[#FCA5A5]">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-5 w-5 text-[#FF4E45]">
+                      <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z" />
+                    </svg>
+                    <span>YouTube Channel Spotlight</span>
+                  </div>
+
+                  <h3 class="mt-3 text-balance text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-3xl">
+                    Flavio Code
+                  </h3>
+
+                  <p class="mt-4 max-w-xl text-base leading-relaxed text-[#CBD5E1]">
+                    I enjoy sharing my learning process openly through coding tutorials, data science concepts, SQL walkthroughs, and software development notes—documenting every step from fundamentals to real projects.
+                  </p>
+
+                  <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-[#94A3B8]">
+                    <span>Coding Tutorials</span>
+                    <span aria-hidden="true" class="text-slate-600">·</span>
+                    <span>Data Science Concepts</span>
+                    <span aria-hidden="true" class="text-slate-600">·</span>
+                    <span>Kotlin &amp; Software Dev</span>
+                  </div>
+
+                  <div class="mt-8">
+                    <a
+                      href="https://www.youtube.com/@FlavioCode"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-xl bg-[#FF4E45] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#E63F36] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4E45]"
+                    >
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4">
+                        <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z" />
+                      </svg>
+                      <span>Visit @FlavioCode</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4">
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-center lg:col-span-5">
+                  <a
+                    href="https://www.youtube.com/@FlavioCode"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Watch Flavio Code on YouTube"
+                    class="group relative flex w-full flex-col overflow-hidden rounded-xl border border-slate-700/80 bg-[#0F172A] transition-colors hover:border-[#FF4E45]/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4E45]"
+                  >
+                    <div class="relative flex aspect-video w-full flex-col items-center justify-center bg-gradient-to-br from-[#131C31] via-[#1E1B4B] to-[#0F172A] p-6">
+                      <div aria-hidden="true" class="mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-white/15 bg-[#FF4E45] text-white shadow-lg transition-transform duration-200 group-hover:scale-105">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="ml-1 h-7 w-7">
+                          <polygon points="6 3 20 12 6 21 6 3" />
+                        </svg>
+                      </div>
+                      <span class="font-mono text-sm font-semibold text-[#F8FAFC]">Flavio Code</span>
+                      <span class="mt-1 font-mono text-xs text-[#94A3B8]">youtube.com/@FlavioCode</span>
+                    </div>
+
+                    <div class="flex items-center justify-between border-t border-slate-800 px-4 py-3 text-xs text-[#94A3B8]">
+                      <span class="font-mono">Python · Kotlin · SQL</span>
+                      <span class="font-medium text-[#F8FAFC] group-hover:text-[#3DDC84]">Open channel</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-14">
+              <div class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                <div>
+                  <h3 class="text-xl font-bold text-[#F8FAFC]">GitHub Repository Collections</h3>
+                  <p class="mt-1 text-sm text-[#94A3B8]">
+                    Browse my coding repositories and learning materials directly on
+                    <a
+                      href="https://github.com/FlavioCode25"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-mono text-[#A78BFA] hover:underline"
+                    >
+                      github.com/FlavioCode25
+                    </a>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid gap-6 md:grid-cols-3">
+                <!-- Repo Card 1 -->
+                <article class="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#1E293B]/75 p-6 transition-colors duration-200 hover:border-[#FFD43B]/60">
+                  <div>
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#3776AB]/15">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="h-5 w-5">
+                          <path d="M11.9 2C7.8 2 8 3.8 8 3.8v1.9h4.1v.6H6.3S3.5 6 3.5 10.1c0 4.1 2.4 3.9 2.4 3.9h1.4v-1.9s-.1-2.4 2.4-2.4h4.1s2.3 0 2.3-2.2V4.1S16.5 2 11.9 2Zm-2.3 1.4a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z" fill="#3776AB" />
+                          <path d="M12.1 22c4.1 0 3.9-1.8 3.9-1.8v-1.9h-4.1v-.6h5.8s2.8.3 2.8-3.8c0-4.1-2.4-3.9-2.4-3.9h-1.4v1.9s.1 2.4-2.4 2.4H10.2s-2.3 0-2.3 2.2v3.4S7.5 22 12.1 22Zm2.3-1.4a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z" fill="#FFD43B" />
+                        </svg>
+                      </div>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4 text-slate-500 transition-colors group-hover:text-[#F8FAFC]">
+                        <circle cx="12" cy="12" r="2" />
+                        <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+                        <path d="M14 12h2" />
+                        <path d="M8 12h2" />
+                      </svg>
+                    </div>
+                    <p class="mt-5 font-mono text-xs font-medium text-[#FFD43B]">Data Science Track</p>
+                    <h4 class="mt-1.5 text-lg font-bold text-[#F8FAFC]">Data Analysis &amp; ML Notebooks</h4>
+                    <p class="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
+                      Exploratory notebooks, statistical analysis walkthroughs, and Machine Learning experiments built while solving real-world datasets.
+                    </p>
+                  </div>
+                  <div class="mt-6 border-t border-slate-700/70 pt-4">
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[#CBD5E1]">
+                      <span>Python</span>
+                      <span aria-hidden="true" class="text-slate-600">·</span>
+                      <span>Statistics</span>
+                      <span aria-hidden="true" class="text-slate-600">·</span>
+                      <span>Machine Learning</span>
+                    </div>
+                    <a
+                      href="https://github.com/FlavioCode25"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-4 inline-flex items-center gap-1.5 rounded-xs text-sm font-semibold text-[#F8FAFC] transition-colors hover:text-[#3DDC84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]"
+                    >
+                      <span>Browse on GitHub</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </a>
+                  </div>
+                </article>
+
+                <!-- Repo Card 2 -->
+                <article class="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#1E293B]/75 p-6 transition-colors duration-200 hover:border-[#3DDC84]/60">
+                  <div>
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F52FF]/15">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="h-5 w-5">
+                          <defs>
+                            <linearGradient id="kotlinLogoRepo" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+                              <stop offset="0%" stop-color="#7F52FF" />
+                              <stop offset="52%" stop-color="#C711E1" />
+                              <stop offset="100%" stop-color="#F88909" />
+                            </linearGradient>
+                          </defs>
+                          <path d="M22 22H2V2h20L12 12l10 10Z" fill="url(#kotlinLogoRepo)" />
+                        </svg>
+                      </div>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4 text-slate-500 transition-colors group-hover:text-[#F8FAFC]">
+                        <circle cx="12" cy="12" r="2" />
+                        <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+                        <path d="M14 12h2" />
+                        <path d="M8 12h2" />
+                      </svg>
+                    </div>
+                    <p class="mt-5 font-mono text-xs font-medium text-[#3DDC84]">Software &amp; Mobile Track</p>
+                    <h4 class="mt-1.5 text-lg font-bold text-[#F8FAFC]">Kotlin &amp; Android Projects</h4>
+                    <p class="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
+                      Hands-on Android applications and Kotlin Multiplatform practice repositories spanning mobile, desktop, web, and backend concepts.
+                    </p>
+                  </div>
+                  <div class="mt-6 border-t border-slate-700/70 pt-4">
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[#CBD5E1]">
+                      <span>Kotlin</span>
+                      <span aria-hidden="true" class="text-slate-600">·</span>
+                      <span>Android</span>
+                      <span aria-hidden="true" class="text-slate-600">·</span>
+                      <span>Multiplatform</span>
+                    </div>
+                    <a
+                      href="https://github.com/FlavioCode25"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-4 inline-flex items-center gap-1.5 rounded-xs text-sm font-semibold text-[#F8FAFC] transition-colors hover:text-[#3DDC84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]"
+                    >
+                      <span>Browse on GitHub</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </a>
+                  </div>
+                </article>
+
+                <!-- Repo Card 3 -->
+                <article class="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#1E293B]/75 p-6 transition-colors duration-200 hover:border-[#38BDF8]/60">
+                  <div>
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#38BDF8]/15 text-[#38BDF8]">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-5 w-5">
+                          <ellipse cx="12" cy="5" rx="9" ry="3" />
+                          <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+                          <path d="M3 12A9 3 0 0 0 21 12" />
+                        </svg>
+                      </div>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4 text-slate-500 transition-colors group-hover:text-[#F8FAFC]">
+                        <circle cx="12" cy="12" r="2" />
+                        <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+                        <path d="M14 12h2" />
+                        <path d="M8 12h2" />
+                      </svg>
+                    </div>
+                    <p class="mt-5 font-mono text-xs font-medium text-[#38BDF8]">Data Engineering Track</p>
+                    <h4 class="mt-1.5 text-lg font-bold text-[#F8FAFC]">SQL &amp; Database Learning Materials</h4>
+                    <p class="mt-2.5 text-sm leading-relaxed text-[#94A3B8]">
+                      Structured study notes, relational schema exercises, and practical SQL query collections created alongside my learning journey.
+                    </p>
+                  </div>
+                  <div class="mt-6 border-t border-slate-700/70 pt-4">
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[#CBD5E1]">
+                      <span>SQL</span>
+                      <span aria-hidden="true" class="text-slate-600">·</span>
+                      <span>Databases</span>
+                      <span aria-hidden="true" class="text-slate-600">·</span>
+                      <span>Data Engineering</span>
+                    </div>
+                    <a
+                      href="https://github.com/FlavioCode25"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-4 inline-flex items-center gap-1.5 rounded-xs text-sm font-semibold text-[#F8FAFC] transition-colors hover:text-[#3DDC84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]"
+                    >
+                      <span>Browse on GitHub</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Connect With Me -->
+        <section id="connect" class="bg-[#0F172A] py-20 lg:py-24">
+          <div class="mx-auto max-w-6xl px-6 lg:px-8">
+            <div class="mb-12 max-w-2xl">
+              <p class="text-sm font-semibold text-[#3DDC84]">Connect With Me</p>
+              <h2 class="mt-2 text-balance text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+                Let's learn and build together
+              </h2>
+              <p class="mt-3 text-base text-[#94A3B8]">
+                Find my projects, connect on LinkedIn, or follow new tutorials on YouTube.
+              </p>
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-3">
+              <!-- GitHub -->
+              <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#1E293B]/75 p-7 transition-colors duration-200 hover:border-[#7F52FF]/70">
+                <div>
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#7F52FF]/15 text-[#F8FAFC]">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-6 w-6">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.97 10.97 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                      </svg>
+                    </div>
+                    <button
+                      type="button"
+                      data-copy-url="https://github.com/FlavioCode25"
+                      aria-label="Copy GitHub URL"
+                      class="social-copy-btn inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/80 bg-[#0F172A] text-[#94A3B8] transition-colors hover:border-slate-500 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]"
+                    >
+                      <svg class="copy-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                      </svg>
+                      <svg class="check-icon hidden h-4 w-4 text-[#3DDC84]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                    </button>
+                  </div>
+                  <h3 class="mt-5 text-xl font-bold text-[#F8FAFC]">GitHub</h3>
+                  <p class="mt-1 font-mono text-sm text-[#3DDC84]">@FlavioCode25</p>
+                  <p class="mt-3 text-sm leading-relaxed text-[#94A3B8]">
+                    Explore repositories, code exercises, and upcoming data &amp; Kotlin projects.
+                  </p>
+                </div>
+                <a
+                  href="https://github.com/FlavioCode25"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-6 inline-flex items-center gap-1.5 rounded-xs text-sm font-semibold text-[#F8FAFC] transition-colors hover:text-[#3DDC84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]"
+                >
+                  <span>Open GitHub</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4">
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              </article>
+
+              <!-- LinkedIn -->
+              <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#1E293B]/75 p-7 transition-colors duration-200 hover:border-[#38BDF8]/70">
+                <div>
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#3776AB]/20 text-[#38BDF8]">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-5 w-5">
+                        <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.44v6.3ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
+                      </svg>
+                    </div>
+                    <button
+                      type="button"
+                      data-copy-url="https://www.linkedin.com/in/flaviogarces/"
+                      aria-label="Copy LinkedIn URL"
+                      class="social-copy-btn inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/80 bg-[#0F172A] text-[#94A3B8] transition-colors hover:border-slate-500 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]"
+                    >
+                      <svg class="copy-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                      </svg>
+                      <svg class="check-icon hidden h-4 w-4 text-[#3DDC84]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                    </button>
+                  </div>
+                  <h3 class="mt-5 text-xl font-bold text-[#F8FAFC]">LinkedIn</h3>
+                  <p class="mt-1 font-mono text-sm text-[#3DDC84]">Flavio Garces</p>
+                  <p class="mt-3 text-sm leading-relaxed text-[#94A3B8]">
+                    Connect professionally and follow my journey into data science and software engineering.
+                  </p>
+                </div>
+                <a
+                  href="https://www.linkedin.com/in/flaviogarces/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-6 inline-flex items-center gap-1.5 rounded-xs text-sm font-semibold text-[#F8FAFC] transition-colors hover:text-[#3DDC84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]"
+                >
+                  <span>Open LinkedIn</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4">
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              </article>
+
+              <!-- YouTube -->
+              <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#1E293B]/75 p-7 transition-colors duration-200 hover:border-[#3DDC84]/70">
+                <div>
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#FF4E45]/15 text-[#FF4E45]">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-6 w-6">
+                        <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z" />
+                      </svg>
+                    </div>
+                    <button
+                      type="button"
+                      data-copy-url="https://www.youtube.com/@FlavioCode"
+                      aria-label="Copy YouTube URL"
+                      class="social-copy-btn inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/80 bg-[#0F172A] text-[#94A3B8] transition-colors hover:border-slate-500 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]"
+                    >
+                      <svg class="copy-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                      </svg>
+                      <svg class="check-icon hidden h-4 w-4 text-[#3DDC84]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                    </button>
+                  </div>
+                  <h3 class="mt-5 text-xl font-bold text-[#F8FAFC]">YouTube</h3>
+                  <p class="mt-1 font-mono text-sm text-[#3DDC84]">Flavio Code</p>
+                  <p class="mt-3 text-sm leading-relaxed text-[#94A3B8]">
+                    Watch coding tutorials, data science explanations, and development study sessions.
+                  </p>
+                </div>
+                <a
+                  href="https://www.youtube.com/@FlavioCode"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-6 inline-flex items-center gap-1.5 rounded-xs text-sm font-semibold text-[#F8FAFC] transition-colors hover:text-[#3DDC84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]"
+                >
+                  <span>Open YouTube</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4">
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="border-t border-slate-800/80 bg-[#0B1222] py-8">
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-sm text-[#94A3B8] sm:flex-row lg:px-8">
+          <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:justify-start">
+            <span class="font-mono font-medium text-[#F8FAFC]">
+              © <span id="footer-year">2026</span> Flavio (@FlavioCode25)
+            </span>
+            <span aria-hidden="true" class="text-slate-600">·</span>
+            <span>Built with code, data, and curiosity.</span>
+          </div>
+
+          <a
+            href="#top"
+            class="shrink-0 whitespace-nowrap rounded-xs text-sm font-medium text-[#94A3B8] transition-colors hover:text-[#3DDC84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DDC84]"
+          >
+            Back to top
+          </a>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        // Dynamic copyright year
+        const yearEl = document.getElementById('footer-year');
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+
+        // Clipboard helper with fallback
+        function copyToClipboard(text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text).catch(function () {
+              return fallbackCopy(text);
+            });
+          }
+          return fallbackCopy(text);
+        }
+
+        function fallbackCopy(text) {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            document.execCommand('copy');
+          } finally {
+            document.body.removeChild(textarea);
+          }
+          return Promise.resolve();
+        }
+
+        // Mobile Navigation Drawer
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-menu-open');
+        const iconClose = document.getElementById('icon-menu-close');
+        let menuOpen = false;
+
+        function setMenuState(open) {
+          menuOpen = open;
+          if (!menuBtn || !mobileMenu || !iconOpen || !iconClose) return;
+          menuBtn.setAttribute('aria-expanded', String(open));
+          menuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+          mobileMenu.classList.toggle('hidden', !open);
+          iconOpen.classList.toggle('hidden', open);
+          iconClose.classList.toggle('hidden', !open);
+        }
+
+        if (menuBtn) {
+          menuBtn.addEventListener('click', function () {
+            setMenuState(!menuOpen);
+          });
+        }
+
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMenuState(false);
+          });
+        });
+
+        // Tech Stack & Skills Matrix
+        const SKILL_GROUPS = [
+          {
+            id: 'languages',
+            title: 'Core Languages',
+            description: 'Primary languages powering my data pipelines, database queries, and cross-platform software.',
+            iconHtml: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-5 w-5 text-[#F88909]"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>',
+            skills: [
+              { name: 'Python', detail: 'Analytics, ML & scripting', tone: 'python' },
+              { name: 'Kotlin', detail: 'Android & multiplatform apps', tone: 'kotlin' },
+              { name: 'SQL', detail: 'Queries, joins & schema design', tone: 'sql' },
+            ],
+          },
+          {
+            id: 'data',
+            title: 'Data & AI',
+            description: 'Turning raw datasets into clear insights, statistical models, and reliable data foundations.',
+            iconHtml: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-5 w-5 text-[#FFD43B]"><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /><path d="M15 2v2" /><path d="M15 20v2" /><path d="M2 15h2" /><path d="M2 9h2" /><path d="M20 15h2" /><path d="M20 9h2" /><path d="M9 2v2" /><path d="M9 20v2" /></svg>',
+            skills: [
+              { name: 'Data Analysis', detail: 'Exploratory analysis & storytelling', tone: 'python' },
+              { name: 'Data Science', detail: 'End-to-end modeling workflows', tone: 'python' },
+              { name: 'Data Engineering', detail: 'Pipelines & structured data flow', tone: 'python' },
+              { name: 'Statistics', detail: 'Inference, probability & testing', tone: 'python' },
+              { name: 'Machine Learning', detail: 'Supervised & unsupervised models', tone: 'python' },
+              { name: 'Artificial Intelligence', detail: 'Applied intelligent systems', tone: 'python' },
+              { name: 'Relational Databases', detail: 'Normalization & query tuning', tone: 'sql' },
+            ],
+          },
+          {
+            id: 'mobile',
+            title: 'Mobile & Multiplatform',
+            description: 'Exploring Kotlin beyond Android across mobile, web, desktop, and backend targets.',
+            iconHtml: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-5 w-5 text-[#3DDC84]"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></svg>',
+            skills: [
+              { name: 'Android Development', detail: 'Native mobile architecture & UI', tone: 'android' },
+              { name: 'Kotlin Multiplatform', detail: 'Shared logic across Mobile, Web, Desktop & Backend', tone: 'kotlin' },
+              { name: 'Mobile & Desktop UI', detail: 'Clean responsive client interfaces', tone: 'android' },
+              { name: 'Web & Backend Services', detail: 'Versatile Kotlin server & web targets', tone: 'kotlin' },
+            ],
+          },
+        ];
+
+        const TONE_CLASSES = {
+          python: {
+            pill: 'border-[#3776AB]/45 bg-[#3776AB]/12 text-[#E0F2FE] hover:border-[#FFD43B]/65',
+            dot: 'bg-[#FFD43B]',
+          },
+          kotlin: {
+            pill: 'border-[#7F52FF]/45 bg-[#7F52FF]/12 text-[#EDE9FE] hover:border-[#F88909]/65',
+            dot: 'bg-[#A78BFA]',
+          },
+          android: {
+            pill: 'border-[#3DDC84]/40 bg-[#3DDC84]/10 text-[#DCFCE7] hover:border-[#3DDC84]/80',
+            dot: 'bg-[#3DDC84]',
+          },
+          sql: {
+            pill: 'border-[#38BDF8]/40 bg-[#38BDF8]/10 text-[#E0F2FE] hover:border-[#38BDF8]/75',
+            dot: 'bg-[#38BDF8]',
+          },
+        };
+
+        const skillsGrid = document.getElementById('skills-grid');
+        const skillTabs = document.querySelectorAll('.skill-tab');
+
+        function renderSkills(filter) {
+          if (!skillsGrid) return;
+          const visible = filter === 'all' ? SKILL_GROUPS : SKILL_GROUPS.filter(function (g) { return g.id === filter; });
+          skillsGrid.className = visible.length === 1 ? 'grid gap-6 grid-cols-1' : 'grid gap-6 lg:grid-cols-3';
+
+          skillsGrid.innerHTML = visible.map(function (group) {
+            const pillsHtml = group.skills.map(function (skill) {
+              const tone = TONE_CLASSES[skill.tone];
+              return (
+                '<span title="' + skill.detail + '" class="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition-colors ' + tone.pill + '">' +
+                  '<span aria-hidden="true" class="h-1.5 w-1.5 rounded-full ' + tone.dot + '"></span>' +
+                  '<span>' + skill.name + '</span>' +
+                '</span>'
+              );
+            }).join('');
+
+            const detailsHtml = filter !== 'all'
+              ? '<div class="mt-7 grid gap-3 border-t border-slate-700/70 pt-6 sm:grid-cols-2">' +
+                  group.skills.map(function (skill) {
+                    return (
+                      '<div class="rounded-xl bg-[#0F172A]/80 px-4 py-3">' +
+                        '<div class="text-sm font-semibold text-[#F8FAFC]">' + skill.name + '</div>' +
+                        '<div class="mt-1 text-xs text-[#94A3B8]">' + skill.detail + '</div>' +
+                      '</div>'
+                    );
+                  }).join('') +
+                '</div>'
+              : '';
+
+            return (
+              '<article class="flex flex-col rounded-2xl border border-slate-800 bg-[#1E293B]/75 p-7">' +
+                '<div class="flex items-center gap-3">' +
+                  '<div class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-[#0F172A]">' + group.iconHtml + '</div>' +
+                  '<h3 class="text-lg font-bold text-[#F8FAFC]">' + group.title + '</h3>' +
+                '</div>' +
+                '<p class="mt-3 text-sm leading-relaxed text-[#94A3B8]">' + group.description + '</p>' +
+                '<div class="mt-6 flex flex-wrap gap-2.5">' + pillsHtml + '</div>' +
+                detailsHtml +
+              '</article>'
+            );
+          }).join('');
+        }
+
+        skillTabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            const filter = tab.getAttribute('data-filter') || 'all';
+            skillTabs.forEach(function (t) {
+              const active = t === tab;
+              t.setAttribute('aria-selected', String(active));
+              t.classList.toggle('bg-[#1E293B]', active);
+              t.classList.toggle('text-[#F8FAFC]', active);
+              t.classList.toggle('shadow-sm', active);
+              t.classList.toggle('text-[#94A3B8]', !active);
+            });
+            renderSkills(filter);
+          });
+        });
+
+        renderSkills('all');
+
+        // Developer.kt line numbers
+        const gutter = document.getElementById('code-gutter');
+        if (gutter) {
+          let lines = '';
+          for (let i = 1; i <= 27; i += 1) {
+            lines += '<div>' + i + '</div>';
+          }
+          gutter.innerHTML = lines;
+        }
+
+        // Kotlin raw snippet for copying (valid Kotlin, no markdown link syntax)
+        const KOTLIN_RAW_CODE = [
+          'data class Developer(',
+          '    val name: String,',
+          '    val programmingLanguages: List<String>,',
+          '    val areasOfExpertise: List<String>,',
+          '    val linkedIn: String,',
+          '    val youtube: String,',
+          '    val github: String',
+          ')',
+          '',
+          'fun main() {',
+          '    val flavioCode25 = Developer(',
+          '        name = "Flavio",',
+          '        programmingLanguages = listOf("Python", "Kotlin", "SQL"),',
+          '        areasOfExpertise = listOf(',
+          '            "Data Analysis",',
+          '            "Data Science",',
+          '            "Data Engineering",',
+          '            "Android Development",',
+          '            "Kotlin Multiplatform"',
+          '        ),',
+          '        linkedIn = "https://www.linkedin.com/in/flaviogarces",',
+          '        youtube = "https://www.youtube.com/@FlavioCode",',
+          '        github = "https://github.com/FlavioCode25"',
+          '    )',
+          '',
+          '    println("Welcome to ${flavioCode25.name}\'s GitHub Profile!")',
+          '}',
+        ].join('\n');
+
+        // Copy Kotlin code button
+        const copyKotlinBtn = document.getElementById('copy-kotlin-btn');
+        const copyKotlinIcon = document.getElementById('copy-kotlin-icon');
+        const copyKotlinCheck = document.getElementById('copy-kotlin-check');
+        const copyKotlinLabel = document.getElementById('copy-kotlin-label');
+        let copyKotlinTimer;
+
+        if (copyKotlinBtn) {
+          copyKotlinBtn.addEventListener('click', function () {
+            copyToClipboard(KOTLIN_RAW_CODE).then(function () {
+              copyKotlinIcon.classList.add('hidden');
+              copyKotlinCheck.classList.remove('hidden');
+              copyKotlinLabel.textContent = 'Copied';
+              copyKotlinLabel.classList.add('text-[#3DDC84]');
+              window.clearTimeout(copyKotlinTimer);
+              copyKotlinTimer = window.setTimeout(function () {
+                copyKotlinIcon.classList.remove('hidden');
+                copyKotlinCheck.classList.add('hidden');
+                copyKotlinLabel.textContent = 'Copy Code';
+                copyKotlinLabel.classList.remove('text-[#3DDC84]');
+              }, 2000);
+            });
+          });
+        }
+
+        // Run main() interactive console
+        const runKotlinBtn = document.getElementById('run-kotlin-btn');
+        const runKotlinLabel = document.getElementById('run-kotlin-label');
+        const clearConsoleBtn = document.getElementById('clear-console-btn');
+        const consoleIdle = document.getElementById('console-idle');
+        const consoleRunning = document.getElementById('console-running');
+        const consoleDone = document.getElementById('console-done');
+
+        function setConsoleState(state) {
+          consoleIdle.classList.toggle('hidden', state !== 'idle');
+          consoleRunning.classList.toggle('hidden', state !== 'running');
+          consoleDone.classList.toggle('hidden', state !== 'done');
+          consoleDone.classList.toggle('flex', state === 'done');
+          clearConsoleBtn.classList.toggle('hidden', state !== 'done');
+          clearConsoleBtn.classList.toggle('inline-flex', state === 'done');
+          runKotlinBtn.disabled = state === 'running';
+          runKotlinLabel.textContent = state === 'running' ? 'Running...' : 'Run main()';
+        }
+
+        if (runKotlinBtn) {
+          runKotlinBtn.addEventListener('click', function () {
+            setConsoleState('running');
+            window.setTimeout(function () {
+              setConsoleState('done');
+            }, 180);
+          });
+        }
+
+        if (clearConsoleBtn) {
+          clearConsoleBtn.addEventListener('click', function () {
+            setConsoleState('idle');
+          });
+        }
+
+        // Connect section social URL copy buttons
+        document.querySelectorAll('.social-copy-btn').forEach(function (btn) {
+          let timer;
+          btn.addEventListener('click', function () {
+            const url = btn.getAttribute('data-copy-url');
+            if (!url) return;
+            const copyIcon = btn.querySelector('.copy-icon');
+            const checkIcon = btn.querySelector('.check-icon');
+            copyToClipboard(url).then(function () {
+              copyIcon.classList.add('hidden');
+              checkIcon.classList.remove('hidden');
+              window.clearTimeout(timer);
+              timer = window.setTimeout(function () {
+                copyIcon.classList.remove('hidden');
+                checkIcon.classList.add('hidden');
+              }, 1800);
+            });
+          });
+        });
+      })();
+    </script>
   </body>
 </html>
-
